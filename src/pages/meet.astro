@@ -1,0 +1,24 @@
+---
+import QRCode from 'qrcode';
+import Layout from '../layouts/BlogPost.astro';
+import { CAL_URL } from '../consts';
+
+// Rendered at build time: plain SVG, no script, scans from a phone screen held up to another phone.
+const qr = await QRCode.toString(CAL_URL, { type: 'svg', margin: 2, errorCorrectionLevel: 'M', color: { dark: '#101110', light: '#ffffff' } });
+---
+
+<Layout
+	title="Meet with Asif"
+	description="Scan to book 15 minutes with me."
+	pubDate={new Date('2026-12-09')}
+	aiUsage="assisted"
+>
+	<p>Scan to book 15 minutes with me.</p>
+	<div class="qr" set:html={qr} />
+	<p><a href={CAL_URL} target="_blank" rel="noopener">Or tap here to pick a time</a></p>
+</Layout>
+
+<style>
+	.qr { width: min(360px, 100%); margin: 1.5rem 0; padding: 12px; background: #fff; border-radius: 12px; }
+	.qr :global(svg) { display: block; width: 100%; height: auto; }
+</style>
