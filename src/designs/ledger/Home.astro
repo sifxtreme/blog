@@ -8,6 +8,7 @@ import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import { CAL_URL, SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 import { getWriting, type Post } from '../../series';
+import { EPISODES, NEWEST_FIRST } from '../../crochet';
 
 const { blocks } = await getWriting();
 const all = await getCollection('blog');
@@ -87,6 +88,20 @@ const MAKING = [
 					}
 					<a class="l-more" href="/how-these-are-written/">How these are written →</a>
 				</aside>
+			</section>
+
+			<section class="l-reel" aria-label="The crochet videos">
+				<div class="l-reelhead"><span class="l-label">The crochet videos</span><a href="/crochet/">All {EPISODES.length} →</a></div>
+				<div class="l-frames">
+					{
+						NEWEST_FIRST.slice(0, 3).map((e) => (
+							<a href={`/crochet/#${e.slug}`}>
+								<img src={`/media/crochet/${e.slug}.jpg`} alt="" width="960" height="540" loading="lazy" />
+								<span>{e.n}. {e.title}</span>
+							</a>
+						))
+					}
+				</div>
 			</section>
 
 			<section class="l-ledger" aria-label="Writing">

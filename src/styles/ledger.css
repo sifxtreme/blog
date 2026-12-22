@@ -731,3 +731,45 @@ html[data-design='ledger'] header .internal-links a.cta {
 		font-size: 0.9rem;
 	}
 }
+
+/* Homepage strip: the three newest crochet videos. */
+.l-reel {
+	margin: 0 0 2.25rem;
+}
+.l-reelhead {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin-bottom: 0.7rem;
+	font-size: 0.9rem;
+}
+.l-frames {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1rem;
+}
+html[data-design='ledger'] .l-frames a {
+	color: var(--ink);
+	text-decoration: none;
+	font-size: 0.95rem;
+}
+.l-frames img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	display: block;
+	border-radius: 8px;
+	margin-bottom: 0.4rem;
+}
+html[data-design='ledger'] .l-frames a:hover span {
+	color: var(--gold-text);
+}
+@media (max-width: 640px) {
+	.l-frames {
+		gap: 0.6rem;
+	}
+	html[data-design='ledger'] .l-frames a {
+		font-size: 0.8rem;
+	}
+}

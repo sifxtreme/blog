@@ -1,0 +1,103 @@
+---
+// Every weekly crochet video, newest first. Data: src/crochet.ts. Self-hosted, so nothing loads from X.
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
+import { NEWEST_FIRST, day } from '../crochet';
+
+const description = 'A short crochet video about my week, most weeks. All of them in one place.';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`The crochet videos · ${SITE_TITLE}`} description={description} ogImagePath="/media/crochet/go-nuts.jpg" />
+	</head>
+	<body>
+		<Header />
+		<main class="crochet">
+			<header>
+				<h1>The crochet videos</h1>
+				<p>{description} <a href="/blog/my-day-as-a-crochet-puppet/">How they started</a>.</p>
+			</header>
+			{
+				NEWEST_FIRST.map((e) => (
+					<article id={e.slug}>
+						<video controls playsinline preload="none" poster={`/media/crochet/${e.slug}.jpg`} aria-label={`Episode ${e.n}: ${e.title}`}>
+							<source src={`/media/crochet/${e.slug}.mp4`} type="video/mp4" />
+							<a href={`/media/crochet/${e.slug}.mp4`}>Download the video</a>
+						</video>
+						<div>
+							<span class="meta">Episode {e.n} · {day(e)} · {e.seconds}s</span>
+							<h2><a href={`#${e.slug}`}>{e.title}</a></h2>
+							<p class="words">{e.words}</p>
+							<a class="post" href={`https://x.com/sifxtreme/status/${e.post}`} target="_blank" rel="noopener">See the post on X ↗</a>
+						</div>
+					</article>
+				))
+			}
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main.crochet {
+		width: min(1040px, calc(100% - 2.5rem));
+		max-width: none;
+		margin: 0 auto;
+		padding: 2.5rem 0 4rem;
+	}
+	main.crochet > header {
+		padding: 0;
+		margin: 0 0 1.5rem;
+		border: 0;
+		background: none;
+	}
+	header p {
+		color: rgb(var(--gray));
+	}
+	article {
+		display: grid;
+		grid-template-columns: 1.7fr 1fr;
+		gap: 1.75rem;
+		align-items: center;
+		padding: 1.75rem 0;
+		border-top: 1px solid rgb(var(--border));
+		scroll-margin-top: 1rem;
+	}
+	video {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		display: block;
+		background: #000;
+		border-radius: 10px;
+	}
+	.meta {
+		font-size: 0.8rem;
+		color: rgb(var(--gray));
+	}
+	h2 {
+		margin: 0.2rem 0 0.6rem;
+		font-size: 1.4rem;
+	}
+	h2 a {
+		color: inherit;
+		text-decoration: none;
+	}
+	.words {
+		white-space: pre-line;
+		margin: 0 0 0.8rem;
+		font-size: 1rem;
+	}
+	.post {
+		font-size: 0.9rem;
+	}
+	@media (max-width: 720px) {
+		article {
+			grid-template-columns: 1fr;
+			gap: 0.9rem;
+		}
+	}
+</style>
