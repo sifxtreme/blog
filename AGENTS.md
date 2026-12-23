@@ -84,6 +84,12 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Crochet videos (`/crochet`)
+
+The weekly videos live on one page plus a homepage strip. Both read [`src/crochet.ts`](src/crochet.ts).
+To add one, **after Asif has posted it on X**: put `<slug>.mp4` (720p) and `<slug>.jpg` (cover) in
+`public/media/crochet/`, then append an `EPISODES` entry (`words` = his post text, unedited except the media link).
+
 ## Diagrams
 
 **Two paths — see [`diagram-gen/HAND_AUTHORED_DIAGRAMS.md`](~/code/experiments/diagram-gen/HAND_AUTHORED_DIAGRAMS.md).**
