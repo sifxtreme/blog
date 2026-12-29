@@ -19,6 +19,8 @@ export const EPISODES: Episode[] = [
 	{ n: 6, slug: '3am', title: '3 AM', date: '2026-11-30', seconds: 21, post: '2127493337326432408', words: 'when the flu fever is high enough that you need to alternate medications it becomes more important to track what you gave\n\nthis was our thanksgiving break (times 3)' },
 	{ n: 7, slug: 'night-shift', title: 'Night shift', date: '2026-12-10', seconds: 31, post: '2131155993203810348', words: 'got a mac studio and been trying to figure out how to leverage it (frontier models are better)' },
 	{ n: 8, slug: 'go-nuts', title: 'Go nuts', date: '2026-12-14', seconds: 32, post: '2132576634238890096', words: "i had a claude code reset that was expiring\n\nso i told it to \"GO NUTS\"\n\nit went over docs and produced many prototypes\n\nbut...now i'm stuck with the \"review problem\"" },
+	{ n: 9, slug: 'the-pile', title: 'The pile', date: '2026-12-22', seconds: 32, post: '2135359370745577784', words: 'episode 9 of the crochet series\n\nthe pattern to deal with the overwhelming amount of ai-gen work is a "prioritized inbox" sorted by urgency and importance' },
+	{ n: 10, slug: 'the-coach', title: 'The coach', date: '2026-12-29', seconds: 34, post: '2138010363132313767', words: "my thesis is for every 10 people at a company, you need at least 1 person tinkering to make processes / tech more efficient for the team\n\nremote work can do a lot but sometimes you need to jam face to face\n\nhere's ep10 of the crochet series\n\n@alexisohanian" },
 ];
 
 export const NEWEST_FIRST = [...EPISODES].reverse();
